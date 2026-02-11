@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Pecas 🌷</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 { color: #e63946; }
+
+p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes { background-color: #e63946; color: white; }
+#no { background-color: #ccc; }
+
+img {
+    max-width: 140px;
+    margin: 10px 0;
+}
+
+.tulips { font-size: 26px; }
+
+#spiderman {
+    animation: swing 2.5s infinite ease-in-out;
+}
+
+@keyframes swing {
+    0% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(-10px); }
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="baile_inolvidable.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+    <div class="tulips">🌷🌷🌷</div>
+
+    <img src="carta_cerrada.png" alt="Carta cerrada">
+
+    <h1>Pecas</h1>
+
+    <p id="question">
+        Mira… 💌  
+        te llegó una cartita.
+    </p>
+
+    <button id="yes" onclick="openLetter()">Abrir 💖</button>
+</div>
+
+<script>
+let stage = 0;
+
+function openLetter() {
+    if (stage === 0) {
+        document.getElementById("card").innerHTML = `
+            <div class="tulips">🌷🌷🌷</div>
+            <img src="carta_abierta.png" alt="Carta abierta">
+            <p>Vamos… ábrela 👀</p>
+            <button id="yes" onclick="openLetter()">Ver 💌</button>
+        `;
+        stage = 1;
+    } else {
+        showQuestion();
+    }
+}
+
+let messages = [
+    "¿Por qué no? 😭",
+    "<img src='gato_triste.png'><p>Eso dolió poquito…</p>",
+    "Piénsalo otra vez 🙈",
+    "Ok… pero sigo aquí 🥺"
+];
+
+let index = 0;
+
+function showQuestion() {
+    document.getElementById("card").innerHTML = `
+        <div class="tulips">🌷🌷🌷</div>
+        <img src="spiderman.png" id="spiderman" alt="Spiderman">
+        <p id="question">
+            Yandel y tú… 💙  
+            ¿quieren ser mi San Valentín?
+        </p>
+        <button id="yes" onclick="yesAnswer(); playMusic()">Sí 💖</button>
+        <button id="no" onclick="noAnswer()">No 🙈</button>
+    `;
+}
+
+function noAnswer() {
+    document.getElementById("question").innerHTML = messages[index];
+    index = (index + 1) % messages.length;
+
+    let noBtn = document.getElementById("no");
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 80 + "%";
+    noBtn.style.left = Math.random() * 80 + "%";
+}
+
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+function yesAnswer() {
+    document.getElementById("card").innerHTML = `
+        <div class="tulips">🌷🌷🌷</div>
+        <h1>Te amo, Pecas</h1>
+        <p>
+            Tal vez no siempre he sabido amarte como mereces,  
+            pero mi amor por ti es real.  
+            <br><br>
+            Siempre voy a luchar por ti  
+            y por nuestra familia.  
+            <br><br>
+            Quiero que tú y Yandel  
+            se sientan orgullosos de mí. 💙
+        </p>
+        <img src="nosotros.jpg" alt="Nosotros">
+    `;
+}
+</script>
+
+</body>
+</html>
